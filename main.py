@@ -14,10 +14,18 @@ ENTRY = (
 )
 
 
+def validate_entry(text: str) -> None:
+    """One sentence, one line, 1-140 characters."""
+    assert "\n" not in text and "\r" not in text, "entry must be a single line"
+    assert 1 <= len(text) <= 140, "entry must be 1-140 characters"
+
+
 def main() -> None:
+    validate_entry(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
+    print(f"({len(ENTRY)} chars)")
     print(ENTRY)
 
 
